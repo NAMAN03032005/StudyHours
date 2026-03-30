@@ -1,0 +1,122 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 🔥 Animated Gradient */
+body::before {
+    content: "";
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, #667eea, #764ba2, #6dd5ed, #2193b0);
+    background-size: 400% 400%;
+    animation: gradientMove 10s ease infinite;
+    z-index: -2;
+}
+
+@keyframes gradientMove {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* 🌟 Particles */
+body::after {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(white 1px, transparent 1px);
+    background-size: 50px 50px;
+    opacity: 0.2;
+    animation: moveParticles 20s linear infinite;
+    z-index: -1;
+}
+
+@keyframes moveParticles {
+    from {transform: translateY(0);}
+    to {transform: translateY(-100px);}
+}
+
+/* Header */
+.header {
+    position: absolute;
+    top: 20px;
+    left: 30px;
+    color: white;
+}
+
+/* Card */
+.container {
+    width: 360px;
+    padding: 30px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    text-align: center;
+    color: white;
+}
+
+/* Input */
+input {
+    width: 85%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    margin-bottom: 15px;
+}
+
+/* Button */
+button {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 10px;
+    background: #ff7eb3;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    transform: scale(1.05);
+    background: #ff4d94;
+}
+
+/* Result */
+#result {
+    margin-top: 15px;
+}
+
+/* Loading */
+#loading {
+    display: none;
+}
+
+/* Footer */
+.footer {
+    position: absolute;
+    bottom: 20px;
+    color: white;
+}
+
+/* Theme */
+.theme-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    border-radius: 50%;
+    padding: 10px;
+    background: black;
+    color: white;
+}
+
+/* Dark mode */
+.dark::before {
+    background: linear-gradient(45deg, #000000, #1a1a1a, #333);
+}

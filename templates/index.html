@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Predictor</title>
+
+    <!-- CSS LINK (IMPORTANT) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="header">🚀 ML Predictor</div>
+
+<button class="theme-btn" onclick="toggleTheme()">🌙</button>
+
+<div class="container">
+
+    <h2><i class="fas fa-graduation-cap"></i> Student Predictor</h2>
+    <p>Predict result based on study hours</p>
+
+    <input type="number" id="hours" placeholder="Enter study hours">
+
+    <button onclick="predict()">Predict</button>
+
+    <div id="loading">⏳ Predicting...</div>
+
+    <h3 id="result"></h3>
+
+</div>
+
+<div class="footer">Made by Naman 🚀</div>
+
+<script>
+async function predict() {
+    let hours = document.getElementById("hours").value;
+    let resultText = document.getElementById("result");
+    let loading = document.getElementById("loading");
+
+    if (hours === "") {
+        resultText.innerText = "⚠️ Enter value";
+        resultText.style.color = "yellow";
+        return;
+    }
+
+    loading.style.display = "block";
+
+    let response = await fetch("/predict", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({hours: hours})
+    });
+
+    let data = await response.json();
+
+    loading.style.display = "none";
+
+    if (data.prediction === 1) {
+        resultText.innerText = "Pass ✅";
+        resultText.style.color = "#00ffcc";
+    } else {
+        resultText.innerText = "Fail ❌";
+        resultText.style.color = "#ff4d4d";
+    }
+}
+
+function toggleTheme() {
+    document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>
